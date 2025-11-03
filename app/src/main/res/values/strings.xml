@@ -1,0 +1,94 @@
+<resources>
+    <string name="app_name">Mini Project</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="title_activity_register">RegisterActivity</string>
+    <string name="title_activity_login">LoginActivity</string>
+    <string name="title_activity_teacher_detail">TeacherDetailActivity</string>
+    <string name="title_activity_settings">SettingsActivity</string>
+
+    <!-- Common -->
+    <string name="btn_save">Save</string>
+    <string name="btn_logout">Logout</string>
+    <string name="btn_settings">Go to Settings</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_create_account">Create New Account</string>
+
+    <!-- Register Screen -->
+    <string name="register_title">Register</string>
+    <string name="register_first_name_hint">First Name</string>
+    <string name="register_last_name_hint">Last Name</string>
+    <string name="register_age_hint">Age</string>
+    <string name="register_last_name">Email</string>
+    <string name="register_email_hint">Email</string>
+    <string name="register_password_hint">Password</string>
+    <string name="register_confirm_password_hint">Confirm Password</string>
+    <string name="register_success">Registration successful!</string>
+    <string name="register_fill_fields">Please fill all fields</string>
+    <string name="register_have_account">Already have an account? Login</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Login</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_invalid">Invalid credentials</string>
+    <string name="login_welcome">Welcome back!</string>
+
+    <!-- Main Screen -->
+    <string name="main_welcome">Welcome to the Main Screen!</string>
+
+    <!--    Bottom Navigation Bar-->
+    <string name="nav_home">Home</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_dark_theme">Dark Theme</string>
+    <string name="settings_enable_notifications">Enable Notifications</string>
+    <string name="settings_language">Preferred Language</string>
+    <string name="settings_display_name">Display Name</string>
+    <string name="settings_saved">Settings saved!</string>
+
+    <!-- Spinner languages -->
+    <string-array name="languages_array">
+        <item>English</item>
+        <item>Japanese</item>
+        <item>Spanish</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- Profile Fragment Screen-->
+    <string name="logged_in_as">Logged in as %1$s</string>
+
+    <!-- Teacher Adapter-->
+    <string name="teacher_age_format">(Age: %s)</string>
+
+    <!-- activity_teacher_detail.xml-->
+    <string name="teacher_photo">Teacher Photo</string>
+    <string name="teacher_name">Teacher Name</string>
+    <string name="teacher_age">Teacher Age</string>
+    <string name="teacher_rating">4.34</string>
+    <string name="teacher_rating2">⭐ 5.00</string>
+    <string name="teacher_lessons">📘 123 Lessons</string>
+    <string name="teacher_coins">💰 123 Coins</string>
+    <string name="teacher_message">Hello! I\'m your teacher. Let\'s enjoy learning together!</string>
+    <string name="flag_photo">Flag Photo</string>
+    <string name="country_name">Country Name</string>
+
+    <!-- layout/item_teacher.xml-->
+    <string name="star_icon">Star Icon</string>
+    <string name="book_icon">Book Icon</string>
+    <string name="coin_icon">Coin Icon</string>
+    <string name="heart_icon">Heart Icon</string>
+    <string name="tag_for_kids">For kids</string>
+    <string name="tag_discount">50% OFF All Materials LIVE Instructor</string>
+
+    <!-- activity_teacher_detail.xml-->
+    <string name="back">Back Button</string>
+    <string name="experience_icon">Experience Icon</string>"
+    <string name="rating_icon">Rating Icon</string>
+    <string name="bar_cart_icon">Bar Cart Icon</string>
+    <string name="clock_icon">Clock Icon</string>"
+</resources>

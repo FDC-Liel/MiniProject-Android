@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1098461835981",
+    "project_id": "mini-project-c1a02",
+    "storage_bucket": "mini-project-c1a02.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1098461835981:android:fd525b92485bebb6be2f84",
+        "android_client_info": {
+          "package_name": "com.example.miniproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDL4CpHgEnCHZaKDw92e3CYonjK2pt27Ec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
