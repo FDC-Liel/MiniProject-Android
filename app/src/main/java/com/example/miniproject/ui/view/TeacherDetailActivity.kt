@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.example.miniproject.R
@@ -16,6 +17,18 @@ import com.example.miniproject.utils.loadUrl
 class TeacherDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityTeacherDetailBinding
+
+    private val permissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
+            val cameraGranted = permissions[Manifest.permission.CAMERA] ?: false
+            val audioGranted = permissions[Manifest.permission.RECORD_AUDIO] ?: false
+
+            if (cameraGranted && audioGranted) {
+                openVideoCallActivity()
+            } else {
+                Toast.makeText(this, "Camera and microphone permissions are required.", Toast.LENGTH_SHORT).show()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,7 +71,7 @@ class TeacherDetailActivity : AppCompatActivity() {
 
         // 🟣 Buttons
         binding.btnProceed.setOnClickListener {
-//            askForCallPermissionsAndStart()
+            checkPermissionsAndProceed()
         }
 
         binding.btnBooked.setOnClickListener {
@@ -66,30 +79,33 @@ class TeacherDetailActivity : AppCompatActivity() {
         }
     }
 
-//    private val requestPermissionsLauncher =
-//        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { perms ->
-//            val granted = perms[Manifest.permission.CAMERA] == true &&
-//                    perms[Manifest.permission.RECORD_AUDIO] == true
-//            if (granted) startVideoCallFlow()
-//            else {
-//                // show rationale or toast
-//                Toast.makeText(this, "Camera & microphone required for video call", Toast.LENGTH_SHORT).show()
-//            }
-//        }
-//
-//    private fun askForCallPermissionsAndStart() {
-//        val needed = mutableListOf<String>()
-//        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
-//            needed.add(Manifest.permission.CAMERA)
-//        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
-//            needed.add(Manifest.permission.RECORD_AUDIO)
-//
-//        if (needed.isEmpty()) startVideoCallFlow()
-//        else requestPermissionsLauncher.launch(needed.toTypedArray())
-//    }
+    private fun checkPermissionsAndProceed() {
+        val cameraGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+        val audioGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
-    private fun askForCallPermissionsAndStart() {
-        val intent = Intent(this, CallActivity::class.java)
-        startActivity(intent)
+        if (cameraGranted && audioGranted) {
+            openVideoCallActivity()
+        } else {
+            permissionLauncher.launch(arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO))
+        }
+    }
+
+    private fun openVideoCallActivity() {
+        val intent = Intent(this, VideoCallActivity::class.java)
+
+        // Optionally pass the teacher name to display inside VideoCallActivity
+        val teacherName = binding.tvTeacherName.text.toString()
+        val roomNameForCall = "lesson_with_${teacherName.replace(" ", "_")}"
+
+        // Pass both the teacher's display name and the room name
+        intent.putExtra("teacherName", teacherName)
+        intent.putExtra("roomName", roomNameForCall)
+
+        val options = ActivityOptionsCompat.makeCustomAnimation(
+            this,
+            android.R.anim.fade_in, // The animation for the new activity entering
+            android.R.anim.fade_out  // The animation for the old activity exiting
+        )
+        startActivity(intent, options.toBundle())
     }
 }

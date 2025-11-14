@@ -69,6 +69,7 @@ dependencies {
     implementation("com.google.firebase:firebase-messaging")
 
     // SkyWay SDK (WebRTC-based video call)
+    implementation("com.ntt.skyway:room:3.1.0")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
